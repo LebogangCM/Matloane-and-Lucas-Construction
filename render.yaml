@@ -1,0 +1,30 @@
+# Render Blueprint: creates one Python web service with a persistent disk for the database.
+services:
+  - type: web
+    name: matloane-lucas-construction
+    runtime: python
+    plan: starter            # persistent disks require a paid plan
+    buildCommand: pip install -r requirements.txt && python3 build.py
+    # Build the site again at start-up so the public pages use the database
+    # (the disk is only mounted at run time, not during the build).
+    startCommand: python3 build.py && python3 server/app.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.4"
+      - key: MLC_DB_PATH
+        value: /var/data/mlc.db
+      - key: MLC_UPLOAD_DIR
+        value: /var/data/uploads
+      - key: MLC_SECURE_COOKIES
+        value: "1"
+      - key: MLC_TRUST_PROXY
+        value: "1"
+      - key: MLC_OWNER_USERNAME
+        value: owner
+      - key: MLC_OWNER_PASSWORD      # set this in the Render dashboard (secret); used only on first start
+        sync: false
+    disk:
+      name: mlc-data
+      mountPath: /var/data
+      sizeGB: 1

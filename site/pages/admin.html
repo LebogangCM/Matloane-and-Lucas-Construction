@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Matloane and Lucas Construction (Pty) Ltd</title>
+  <meta name="description" content="Administration panel for Matloane and Lucas Construction (Pty) Ltd.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://www.matloaneandlucas.co.za/admin.html">
+  <meta name="theme-color" content="#12161c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23e8a020'/%3E%3Cpath d='M12 36 L12 14 L20 24 L24 18 L28 24 L36 14 L36 36 L30 36 L30 26 L24 32 L18 26 L18 36 Z' fill='%2312161c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="theme-switch theme-switch-fixed" role="group" aria-label="Colour mode"><button type="button" data-theme-set="light" aria-pressed="true">Light</button><button type="button" data-theme-set="dark" aria-pressed="false">Dark</button></div>
+
+<!-- ============ LOGIN VIEW ============ -->
+<div class="login-wrap" id="login-view">
+  <div class="login-card">
+    <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true" style="width:52px;height:52px">
+      <rect width="48" height="48" rx="10" fill="#e8a020"/>
+      <path d="M12 36 L12 14 L20 24 L24 18 L28 24 L36 14 L36 36 L30 36 L30 26 L24 32 L18 26 L18 36 Z" fill="#12161c"/>
+      <rect x="10" y="38.5" width="28" height="2.6" rx="1.3" fill="#12161c"/>
+    </svg>
+    <h1>Admin Sign In</h1>
+    <p class="sub">Matloane and Lucas Construction (Pty) Ltd — website administration.</p>
+    <form id="login-form" novalidate>
+      <div class="form-grid" style="grid-template-columns:1fr">
+        <div class="field">
+          <label for="login-username">Username</label>
+          <input type="text" id="login-username" autocomplete="username" required>
+          <span class="error-msg" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" autocomplete="current-password" required>
+          <span class="error-msg" role="alert"></span>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block mt-2" type="submit">Sign In</button>
+      <p class="form-note" id="login-error" style="display:none;color:var(--danger);font-weight:600"></p>
+    </form>
+    <p class="form-note">Sign in with your administrator account. Two-factor authentication may be required.</p>
+    <p class="mt-2"><a href="index.html">← Back to website</a></p>
+  </div>
+</div>
+
+<!-- ============ ADMIN VIEW ============ -->
+<div class="admin-shell" id="admin-view" style="display:none">
+  <aside class="admin-side">
+    <a class="logo" href="index.html">
+      <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect width="48" height="48" rx="10" fill="#e8a020"/>
+        <path d="M12 36 L12 14 L20 24 L24 18 L28 24 L36 14 L36 36 L30 36 L30 26 L24 32 L18 26 L18 36 Z" fill="#12161c"/>
+        <rect x="10" y="38.5" width="28" height="2.6" rx="1.3" fill="#12161c"/>
+      </svg>
+      <span class="logo-text">
+        <span class="logo-name">Matloane &amp; Lucas</span>
+        <span class="logo-sub">Admin Panel</span>
+      </span>
+    </a>
+    <nav aria-label="Admin navigation">
+      <button type="button" data-admin-tab="dashboard" class="active">Dashboard</button>
+      <button type="button" data-admin-tab="enquiries">Enquiries <span id="nav-enquiry-count"></span></button>
+      <button type="button" data-admin-tab="projects">Projects</button>
+      <button type="button" data-admin-tab="faqs">FAQs</button>
+      <button type="button" data-admin-tab="services">Services</button>
+      <button type="button" data-admin-tab="settings">Settings</button>
+      <button type="button" data-admin-tab="audit">Audit Log</button>
+      <button type="button" data-admin-tab="account">My Account</button>
+    </nav>
+    <div class="side-foot">
+      Signed in as <strong id="admin-user-label">admin</strong> (Owner)<br>
+      <button type="button" id="logout-btn" style="background:none;border:none;color:var(--brand);font-weight:700;padding:.4rem 0;cursor:pointer">Sign out</button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <!-- DASHBOARD -->
+    <section id="tab-dashboard">
+      <h2 class="admin-view-title">Dashboard</h2>
+      <p class="sub">Enquiries submitted through this website's contact and quotation forms.</p>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="num" id="stat-total">0</div><div class="lbl">Total Enquiries</div></div>
+        <div class="stat-card"><div class="num" id="stat-new">0</div><div class="lbl">New Enquiries</div></div>
+        <div class="stat-card"><div class="num" id="stat-reviewed">0</div><div class="lbl">Reviewed</div></div>
+        <div class="stat-card"><div class="num" id="stat-quotes">0</div><div class="lbl">Quotation Requests</div></div>
+      </div>
+      <h3 class="mb-2">Recent Submissions</h3>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Reference</th><th>Type</th><th>Name</th><th>Date</th><th>Status</th><th></th></tr></thead>
+          <tbody id="recent-table"></tbody>
+        </table>
+        <div class="empty-state" id="recent-empty"><strong>No enquiries yet</strong>Submissions from the website contact and quotation forms will appear here.</div>
+      </div>
+    </section>
+
+    <!-- ENQUIRIES -->
+    <section id="tab-enquiries" style="display:none">
+      <h2 class="admin-view-title">Enquiries</h2>
+      <p class="sub">All submissions from the contact and quotation forms on this website.</p>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Reference</th><th>Type</th><th>Name</th><th>Contact</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="enquiries-table"></tbody>
+        </table>
+        <div class="empty-state" id="enquiries-empty"><strong>No enquiries yet</strong>Submissions from the website contact and quotation forms will appear here.</div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="tab-projects" style="display:none">
+      <h2 class="admin-view-title">Project Portfolio</h2>
+      <p class="sub">Add real projects with photographs. Click “Rebuild site” to publish them.</p>
+      <div class="editor-card">
+        <h3 id="project-form-title">Add a Project</h3>
+        <form id="project-form" novalidate>
+          <input type="hidden" id="project-id">
+          <div class="form-grid">
+            <div class="field"><label for="project-title">Project title *</label><input type="text" id="project-title" required><span class="error-msg" role="alert"></span></div>
+            <div class="field"><label for="project-category">Category</label><input type="text" id="project-category" placeholder="e.g. Residential"></div>
+            <div class="field"><label for="project-location">Location</label><input type="text" id="project-location" placeholder="e.g. Randburg"></div>
+            <div class="field"><label for="project-status">Status</label>
+              <select id="project-status"><option>Completed</option><option>In Progress</option><option>Planned</option></select>
+            </div>
+            <div class="field full"><label for="project-image">Project photograph</label><input type="file" id="project-image" accept="image/jpeg,image/png,image/webp"><span class="hint">JPG, PNG or WebP, max 5 MB. Leave empty to keep the current image.</span><span class="error-msg" role="alert"></span></div>
+            <div class="field full"><label for="project-description">Description</label><textarea id="project-description" rows="3"></textarea></div>
+          </div>
+          <div class="row-actions mt-2">
+            <button class="btn btn-primary btn-sm" type="submit">Save Project</button>
+            <button class="btn btn-outline btn-sm" type="button" id="project-cancel">Cancel</button>
+          </div>
+        </form>
+      </div>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Title</th><th>Category</th><th>Location</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="projects-table"></tbody>
+        </table>
+        <div class="empty-state" id="projects-empty-admin"><strong>No real projects yet</strong>Add your first real project above — it will appear on the public Projects page.</div>
+      </div>
+    </section>
+
+    <!-- FAQS -->
+    <section id="tab-faqs" style="display:none">
+      <h2 class="admin-view-title">Frequently Asked Questions</h2>
+      <p class="sub">Manage the FAQs shown on the public FAQ page and homepage.</p>
+      <div class="editor-card">
+        <h3 id="faq-form-title">Add a FAQ</h3>
+        <form id="faq-form" novalidate>
+          <input type="hidden" id="faq-id">
+          <div class="form-grid" style="grid-template-columns:1fr">
+            <div class="field"><label for="faq-q">Question *</label><input type="text" id="faq-q" required><span class="error-msg" role="alert"></span></div>
+            <div class="field"><label for="faq-a">Answer *</label><textarea id="faq-a" rows="3" required></textarea><span class="error-msg" role="alert"></span></div>
+          </div>
+          <div class="row-actions mt-2">
+            <button class="btn btn-primary btn-sm" type="submit">Save FAQ</button>
+            <button class="btn btn-outline btn-sm" type="button" id="faq-cancel">Cancel</button>
+          </div>
+        </form>
+      </div>
+      <div id="faqs-list"></div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="tab-services" style="display:none">
+      <h2 class="admin-view-title">Services</h2>
+      <p class="sub">Edit the description shown on each public service page. Changes apply immediately.</p>
+      <div id="services-list"></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="tab-settings" style="display:none">
+      <h2 class="admin-view-title">Business Settings</h2>
+      <p class="sub">These details appear across the website. WhatsApp links appear only when availability is explicitly confirmed.</p>
+      <div class="editor-card">
+        <form id="settings-form" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="set-phone">Telephone (display)</label><input type="text" id="set-phone"><span class="hint">e.g. 073 196 9968</span></div>
+            <div class="field"><label for="set-whatsapp">WhatsApp number (digits only)</label><input type="text" id="set-whatsapp"><span class="hint">e.g. 27731969968</span></div>
+            <div class="field full"><label class="check-row"><input type="checkbox" id="set-whatsapp-confirmed"> Only tick once WhatsApp availability on this number has been verified by the owner. Until then, all WhatsApp links and mentions remain hidden.</label></div>
+            <div class="field full"><label for="set-hours">Operating hours text</label><input type="text" id="set-hours"></div>
+            <div class="field full"><label for="set-hours-note">Operating hours note</label><textarea id="set-hours-note" rows="2"></textarea></div>
+          </div>
+          <div class="row-actions mt-2">
+            <button class="btn btn-primary btn-sm" type="submit">Save Settings</button>
+            <button class="btn btn-outline btn-sm" type="button" id="settings-reset">Reset to Defaults</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ACCOUNT (available to every signed-in user) -->
+    <section id="tab-account" style="display:none">
+      <h2 class="admin-view-title">My Account</h2>
+      <p class="sub">Change your password and set up two-factor authentication (recommended for every administrator).</p>
+      <div class="editor-card">
+        <h3>Change password</h3>
+        <form id="password-form" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="pw-current">Current password</label><input type="password" id="pw-current" autocomplete="current-password" required></div>
+            <div class="field"><label for="pw-new">New password</label><input type="password" id="pw-new" autocomplete="new-password" required><span class="hint">At least 12 characters, including letters and numbers.</span></div>
+          </div>
+          <div class="row-actions mt-2"><button class="btn btn-primary btn-sm" type="submit">Change Password</button></div>
+        </form>
+      </div>
+      <div class="editor-card">
+        <h3>Two-factor authentication</h3>
+        <p id="mfa-status" class="sub"></p>
+        <div id="mfa-setup" style="display:none">
+          <p>Add this key to your authenticator app (Google Authenticator, Microsoft Authenticator, Authy or similar), then enter the 6-digit code it shows.</p>
+          <p><code id="mfa-secret" style="word-break:break-all"></code></p>
+          <form id="mfa-confirm-form" novalidate>
+            <div class="field"><label for="mfa-confirm-code">Verification code</label><input type="text" id="mfa-confirm-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required></div>
+            <div class="row-actions mt-2"><button class="btn btn-primary btn-sm" type="submit">Confirm &amp; Enable</button></div>
+          </form>
+        </div>
+        <div class="row-actions mt-2">
+          <button class="btn btn-outline btn-sm" type="button" id="mfa-setup-btn">Set up two-factor</button>
+          <button class="btn btn-danger btn-sm" type="button" id="mfa-disable-btn" style="display:none">Disable two-factor</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUDIT -->
+    <section id="tab-audit" style="display:none">
+      <h2 class="admin-view-title">Audit Log</h2>
+      <p class="sub">Record of administrative actions performed in this panel.</p>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Date &amp; Time</th><th>Action</th><th>Details</th></tr></thead>
+          <tbody id="audit-table"></tbody>
+        </table>
+        <div class="empty-state" id="audit-empty"><strong>No audit events yet</strong>Administrative actions will be recorded here.</div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Enquiry detail modal -->
+<div class="modal-backdrop" id="enquiry-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <h3 id="modal-title">Enquiry Details</h3>
+    <dl id="modal-body"></dl>
+    <div class="modal-actions">
+      <button class="btn btn-primary btn-sm" type="button" id="modal-mark-reviewed">Mark as Reviewed</button>
+      <button class="btn btn-danger btn-sm" type="button" id="modal-delete">Delete Enquiry</button>
+      <button class="btn btn-outline btn-sm" type="button" id="modal-close">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" aria-live="polite"></div>
+
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/admin.js" defer></script>
+</body>
+</html>
